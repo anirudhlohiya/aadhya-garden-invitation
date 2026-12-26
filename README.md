@@ -7,3 +7,4 @@ RSVP is preview only until rsvpUrl points to an HTTPS endpoint that accepts JSON
 
 From the parent folder run python garden/check.py with Playwright and Chrome installed to check the sample in preview mode. The test blocks the external map.
 
+For each new couple, update the static share metadata and Pages URLs in index.html, then run python share.py to rebuild share.jpg from couple.jpg and details.js.
