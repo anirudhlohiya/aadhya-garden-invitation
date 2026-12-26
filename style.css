@@ -1,0 +1,86 @@
+*{box-sizing:border-box}
+html{background:#deded1;color:#393a2d;--green:#33442e}
+body{max-width:510px;margin:auto;background:#fffcf6;text-align:center;font:16px/1.65 Cardo,serif;box-shadow:0 0 70px #30261522}
+.closed{overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a{cursor:pointer;border:0;background:none;padding:0}
+#cover,#film,header{width:100%;height:100svh;background:center/100% 100% url(start.jpg)}
+#cover,#film{position:fixed;inset:0;margin:auto;max-width:510px;z-index:3;object-fit:fill}
+#cover{font:clamp(33px,10vw,48px) 'Pinyon Script';color:#785d39}
+#cover span{display:block;transform:translate(1%,-4%)}
+#cover small{display:block;font:10px Cardo;letter-spacing:.12em;text-transform:uppercase}
+header{background-image:url(end.jpg);position:relative;container-type:size}
+header div{position:absolute;inset:21% 12% auto;font-size:min(4.2cqw,2.2cqh)}
+header p{margin:.5em 0 1em}
+h1,h2,footer{font:normal 39px/1.2 Italianno,cursive;margin:0}
+h1{font:normal min(14cqw,7.5cqh)/1.25 'Pinyon Script';overflow-wrap:anywhere}
+h1 em{display:block;font:italic .42em Cardo;margin:.4em}
+.ready header div{animation:appear 1s both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+section{padding:44px 8%}
+section:before{content:'─  ♥  ─';display:block;color:#998360;font-size:11px;margin-bottom:18px}
+h2{margin-bottom:19px}
+p{margin:8px auto 20px}
+#letter{background:linear-gradient(#f4eddb,#fffcf6);font-style:italic;font-size:19px}
+#heart{display:grid;place-items:center;width:240px;height:210px;margin:25px auto;position:relative;background:#b5ae96;clip-path:path('M120 207 C105 190 0 125 0 65 A65 65 0 0 1 120 31 A65 65 0 0 1 240 65 C240 125 135 190 120 207Z')}
+#heart:before{content:'';position:absolute;inset:0;background:#fffcf6;clip-path:inherit;transform:scale(.98)}
+#heart strong{position:relative;white-space:pre-line;margin-bottom:25px}
+canvas{position:absolute;inset:0;touch-action:none}
+a,form button{display:inline-block;background:var(--green);color:white;border-radius:25px;padding:12px 23px;text-decoration:none;font:12px Cardo;text-transform:uppercase;letter-spacing:.12em}
+figure{margin:24px}
+#slides{display:flex;overflow:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+img{width:100%;flex:none;aspect-ratio:1.55;object-fit:cover;scroll-snap-align:center}
+figcaption button{padding:0 7px;font-size:24px;color:#c2bba8}
+figcaption .active{color:var(--green)}
+#clock{display:flex;justify-content:space-around;font-size:24px;font-variant-numeric:tabular-nums}
+#clock small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+#events{text-align:left;border-left:1px solid #cacaac;margin-left:12px;padding-left:20px}
+#events strong:before{content:'◆';position:absolute;margin-left:-26px;font-size:12px;color:#737853}
+iframe{border:0;width:100%;height:230px;margin:5px 0 20px}
+#details section{padding-block:28px}
+label{display:block;text-align:left;margin:18px 0}
+input,textarea,select{width:100%;background:transparent;border:0;border-bottom:1px solid #bbb7a9;padding:9px 0;border-radius:0}
+form button{width:100%}
+footer{padding:0 0 100px}
+nav{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));width:100%;max-width:510px;pointer-events:none;padding:0 14px;z-index:5}
+nav:not([hidden]){display:flex;justify-content:space-between}
+nav button{pointer-events:auto;background:#fffdf4ee;box-shadow:0 2px 12px #0002;border-radius:20px;padding:9px 15px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.ready header div{animation:none}}
+#cover small{font-size:clamp(9px,2.7vw,13px);transform:translate(1%,-30%);color:#654527}
+#music{display:grid;place-items:center;width:44px;height:44px;padding:0}
+#music.playing .silent,#music:not(.playing) .sound{display:none}
+.shower{position:fixed;inset:0;max-width:510px;margin:auto;overflow:hidden;pointer-events:none;z-index:4}
+.shower span{position:absolute;top:-48px;text-shadow:0 1px 3px #754a3822}
+h1 span{display:block}
+figure{margin:28px 0 0}
+#slides img{aspect-ratio:1.35}
+figcaption{margin-top:-44px;position:relative;line-height:44px;background:linear-gradient(transparent,#211b1966)}
+figcaption button{color:#ffffff80}
+figcaption .active{color:white}
+#countdown{background:linear-gradient(#253c2adb,#192b20eb),url(aisle.jpg) center 65%/cover;color:ivory;outline:1px solid #e9cb9188;outline-offset:-11px;padding:48px 6% 58px}
+#countdown:before{color:#edd2a2;content:'❧';font-size:32px;line-height:1}
+#countdown h2{font-size:clamp(30px,8.7vw,43px);margin-bottom:28px}
+#clock{font-size:clamp(24px,7.7vw,38px);line-height:1.25}
+#clock div{flex:1}
+#clock div+div{border-left:1px solid #ebd8ad60}
+#clock small{font-size:10px;color:#f2d7a9;margin-top:8px}
+#events strong{font-size:19px;font-weight:400}
+#events p{font-style:italic;color:#68614f}
+#details section:nth-child(odd){background:#f5f1e7}
+@media(prefers-reduced-motion:no-preference){
+.ready header div{animation:none}
+.ready header small,.ready header p,.ready h1>*{display:block;animation:unfold 1.25s both}
+.ready header p{animation-delay:.32s}
+.ready h1 span{animation:ink 1.65s .75s both}
+.ready h1 em{animation-delay:1.55s}
+.ready h1 span:last-child{animation-delay:1.95s}
+.reveal{opacity:0;transition:opacity .85s}
+.reveal.visible{opacity:1}
+.visible h2,.visible p,.visible strong,.visible #clock div{animation:unfold 1s both}
+.visible p,.visible #clock div{animation-delay:.2s}
+.visible #clock div:nth-child(2){animation-delay:.38s}
+.visible #clock div:nth-child(3){animation-delay:.56s}
+.visible #clock div:nth-child(4){animation-delay:.74s}
+}
+@keyframes unfold{from{opacity:0;transform:translateY(16px);filter:blur(4px)}}
+@keyframes ink{from{opacity:0;clip-path:inset(-20% 100% -20% 0);transform:translateY(8px)}to{clip-path:inset(-20% 0 -20% 0)}}

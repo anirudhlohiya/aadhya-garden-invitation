@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding Invitation</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<script defer src="details.js"></script><script defer src="invite.js"></script></head>
+<body class="closed">
+<button id="cover" aria-label="Open wedding invitation"><small>Tap to open</small></button>
+<video muted playsinline id="film" hidden></video>
+<main inert>
+<header><div><small>♥</small><p>We’re getting married!</p><h1></h1></div></header>
+<section id="letter"><p></p></section>
+<section><h2>Scratch to Reveal</h2>
+<button id="heart" aria-label="Reveal our wedding date"><strong></strong><canvas width="240" height="210"></canvas></button>
+<a id="calendar" download="wedding.ics">Save the date</a></section>
+<figure><div id="slides"></div><figcaption></figcaption></figure>
+<section id="countdown"><h2>Counting Down to Forever</h2><div id="clock"></div></section>
+<section><h2>Program Timeline</h2><div id="events"></div></section>
+<section><h2>Venue</h2><strong id="venue"></strong><p id="city"></p>
+<iframe title="Wedding venue map" loading="lazy"></iframe><a id="map" target="_blank" rel="noopener">View on Google Maps</a></section>
+<div id="details"></div>
+<section id="rsvp"><h2>RSVP</h2><form>
+<label>Your name *<input required name="name" autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
+<label>Email address<input type="email" name="email" autocomplete="email"></label>
+<label>Phone number<input type="tel" name="phone" autocomplete="tel"></label>
+<label>Are you attending? *<select name="attending" required><option value="">Please select</option><option>Yes, I’ll be there</option><option>Unable to attend</option></select></label>
+<label>Message<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+<button>Send response</button><p role="status"></p></form></section>
+<footer></footer></main>
+<nav hidden><button id="top">↑ To the top</button>
+<button id="music" aria-label="Play music"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound" d="M16 8q4 4 0 8M19 5q6 7 0 14"/><path class="silent" d="M16 10l5 5m0-5-5 5"/></svg></button></nav>
+</body></html>
