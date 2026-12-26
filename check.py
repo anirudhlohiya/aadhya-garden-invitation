@@ -36,12 +36,26 @@ with sync_playwright() as pw:
             page.locator('#countdown').scroll_into_view_if_needed()
             page.wait_for_timeout(2100)
             page.screenshot(path='count.jpg')
-        with page.expect_download(): page.click('#calendar')
+        calendar=page.locator('#calendar')
+        assert calendar.get_attribute('download') is None
+        page.context.route('https://calendar.google.com/**',lambda route:route.fulfill(body='Calendar'))
+        with page.expect_popup() as popup:
+            calendar.click()
+        from urllib.parse import urlparse, parse_qs
+        popup.value.wait_for_url('https://calendar.google.com/**',timeout=5000)
+        link=urlparse(popup.value.url)
+        assert link.hostname=='calendar.google.com'
+        params=parse_qs(link.query)
+        assert params['action']==['TEMPLATE']
+        assert params['dates']==['20271218T123000Z/20271218T133000Z']
+        assert params['text']==['Zayn & Nora wedding']
+        popup.value.close()
         page.fill('[name=name]','Test')
         page.select_option('select',index=1)
         page.click('form button')
         assert 'No response' in page.inner_text('[role=status]')
         assert not errors,errors
         print(width,'passed')
+
 
 

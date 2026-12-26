@@ -53,11 +53,14 @@ const day=new Date(w.date.slice(0,10)+'T12:00:00Z')
 const format=options=>day.toLocaleDateString('en-GB',{...options,timeZone:'UTC'})
 $('#heart strong').textContent=format({weekday:'long'})+'\n'+format({dateStyle:'long'})
 const stamp=d=>d.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
-const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Aadhya Digital//Garden//EN','BEGIN:VEVENT',
-  'UID:'+stamp(date)+'-'+encodeURIComponent(title)+'@aadhya.digital','DTSTAMP:'+stamp(new Date()),
-  'DTSTART:'+stamp(date),'SUMMARY:'+title+' wedding','LOCATION:'+w.venue+'\\, '+w.city.replaceAll(',','\\,'),
-  'END:VEVENT','END:VCALENDAR',''].join('\r\n')
-$('#calendar').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}))
+const end=new Date(date.getTime()+60*60*1000)
+const eventParams=new URLSearchParams({
+  action:'TEMPLATE',
+  text:title+' wedding',
+  dates:stamp(date)+'/'+stamp(end),
+  location:w.venue+', '+w.city
+})
+$('#calendar').href='https://calendar.google.com/calendar/render?'+eventParams
 const canvas=$('canvas'), ctx=canvas.getContext('2d',{willReadFrequently:true})
 const foil=ctx.createRadialGradient(120,90,0,120,90,125)
 foil.addColorStop(0,'#e2dfc3')
