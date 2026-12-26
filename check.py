@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         page.tap('#cover')
         if width==375:
             page.wait_for_function("document.querySelector('video').currentTime>1")
-            assert page.evaluate("document.querySelector('video').duration==10")
+            assert page.evaluate("document.querySelector('video').duration==8")
         page.wait_for_selector('.ready',timeout=17000)
         page.wait_for_timeout(3900)
         page.wait_for_selector('#music.playing')
@@ -43,4 +43,5 @@ with sync_playwright() as pw:
         assert 'No response' in page.inner_text('[role=status]')
         assert not errors,errors
         print(width,'passed')
+
 
